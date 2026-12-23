@@ -2,6 +2,8 @@
 
 Cree un proyecto en Java usando Spring boot para poder listar, insertar, modificar y borrar Libros.
 
+Puede usar [spec.md](spec.md) como guia. No lo copie solamente. Uselo de referencia.
+
 Use dos modelos:
 
 * Categorias: idcategoria, nombre
