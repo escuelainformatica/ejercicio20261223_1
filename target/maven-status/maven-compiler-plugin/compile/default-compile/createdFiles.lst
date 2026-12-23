@@ -1,0 +1,4 @@
+cl\escuela\ejemploproducto\repository\ProductoRepo.class
+cl\escuela\ejemploproducto\controller\ProductoController.class
+cl\escuela\ejemploproducto\EjemploproductoApplication.class
+cl\escuela\ejemploproducto\model\Producto.class

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lista de Productos</title>
+    <!-- Bootstrap 5.3.9 via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+    <h1 class="mb-4">Lista de Productos</h1>
+
+    <!-- Mensajes (por ejemplo, mensajes de error) -->
+    <div th:if="${mensaje}" class="alert alert-danger" role="alert" th:text="${mensaje}">
+        Mensaje
+    </div>
+
+    <!-- Boton para navegar a la pantalla de insercion -->
+    <a th:href="@{/productos/new}" class="btn btn-primary mb-3">Agregar</a>
+
+    <!-- Tabla con la lista de productos -->
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th>Identificador</th>
+            <th>Nombre del Producto</th>
+            <th class="text-end">Precio</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Si no hay productos -->
+        <tr th:if="${#lists.isEmpty(productos)}">
+            <td colspan="3" class="text-center text-muted">No hay productos para mostrar.</td>
+        </tr>
+        <!-- Un fila por cada producto -->
+        <tr th:each="producto : ${productos}">
+            <td th:text="${producto.id}">1</td>
+            <td th:text="${producto.nombre}">Notebook</td>
+            <td class="text-end" th:text="${#numbers.formatDecimal(producto.precio, 1, 2)}">450000,00</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
